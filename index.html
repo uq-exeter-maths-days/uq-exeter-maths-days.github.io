@@ -142,11 +142,33 @@ p { margin: 0 0 1rem; max-width: 66ch; }
 .clock small { font-family: "Instrument Sans", sans-serif; font-size: 0.9rem; color: var(--muted); display: block; }
 .you .clock { color: var(--storm); }
 
-.days { list-style: none; margin: 0; padding: 0; }
-.days li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
-.days li:last-child { border-bottom: 1px solid var(--line); }
-.days .d { font-weight: 600; }
-.days .t { color: var(--muted); }
+.day { padding: 0 0 2.25rem; border-bottom: 0; }
+.day:last-child { padding-bottom: 0; }
+.day h3 { font-size: 1.2rem; }
+.day .local-time { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.6rem; }
+.day-note { color: var(--muted); font-size: 0.97rem; margin: 0.75rem 0 0; }
+.sched { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.98rem; }
+.sched th, .sched td { text-align: left; vertical-align: top; padding: 0.6rem 1rem 0.6rem 0; border-top: 1px solid var(--line); }
+.sched tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+.sched th { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+.sched th:nth-child(1), .sched th:nth-child(2) { width: 9.2rem; }
+.sched th:nth-child(4) { width: 8rem; padding-right: 0; }
+.sched .tm { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sched .who { font-weight: 600; overflow-wrap: anywhere; }
+.sched .session .who { font-weight: 500; color: var(--storm); }
+.sched .aff { color: var(--muted); padding-right: 0; }
+@media (max-width: 700px) {
+  .sched, .sched tbody { display: block; }
+  .sched thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sched tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.75rem; padding: 0.65rem 0; border-top: 1px solid var(--line); }
+  .sched tbody tr:last-child { border-bottom: 1px solid var(--line); }
+  .sched td, .sched tbody tr:last-child td { display: block; border: 0; padding: 0; }
+  .sched .tm { font-size: 0.9rem; white-space: normal; }
+  .sched .tm::before { display: block; font-size: 0.8rem; content: "Brisbane"; }
+  .sched .tm + .tm::before { content: "Exeter"; }
+  .sched .who, .sched .aff { grid-column: 1 / -1; }
+  .sched .who { order: -2; } .sched .aff { order: -1; margin-bottom: 0.25rem; }
+}
 .tba { display: inline-block; font-size: 0.85rem; color: var(--extreme-ink); border: 1px solid var(--extreme); border-radius: 3px; padding: 0.05rem 0.5rem; margin-left: 0.4rem; }
 
 .venues { display: grid; grid-template-columns: 1fr; gap: 2rem; }
@@ -202,7 +224,7 @@ footer p { max-width: none; }
     <p class="series">UQ-Exeter Mathematics Days 2026</p>
     <h1>Extremes and Rare Events in Climate Systems</h1>
     <ul class="facts">
-      <li><strong>7 to 11 December 2026</strong><span>Four days of talks, then a day of open discussion</span></li>
+      <li><strong>7 to 11 December 2026</strong><span>Three days of talks, a panel discussion, then a day of open discussion</span></li>
       <li><strong>6pm to 8pm Brisbane</strong><span>8am to 10am Exeter</span></li>
       <li><strong>Hybrid</strong><span>In person at UQ and Exeter, and online. Friday is online only</span></li>
     </ul>
@@ -228,7 +250,7 @@ footer p { max-width: none; }
     <h2>About the workshop</h2>
     <div>
       <p class="lead">A week of short talks linking researchers at the University of Queensland and the University of Exeter who work on the mathematics and statistics of extreme weather.</p>
-      <p>Each session is streamed live between the two campuses, so Brisbane meets in the evening and Exeter in the morning of the same day. Monday to Thursday are fifteen minute overview talks pitched to a mixed audience across mathematics, statistics and climate science. Friday is an online day of open research discussion in Zoom breakout rooms, each dedicated to a topic. We welcome people at every career stage, from HDR students and postdocs through to senior researchers and those working in industry.</p>
+      <p>Each session is streamed live between the two campuses, so Brisbane meets in the evening and Exeter in the morning of the same day. Monday to Wednesday are fifteen minute overview talks pitched to a mixed audience across mathematics, statistics and climate science. Thursday is a panel discussion on climate extremes and impacts across sectors. Friday is an online day of open research discussion in Zoom breakout rooms, each dedicated to a topic. We welcome people at every career stage, from HDR students and postdocs through to senior researchers and those working in industry.</p>
       <ul class="themes">
         <li>Extremes in dynamical systems<span>Extreme value theory for deterministic and random dynamics.</span></li>
         <li>Return times and recurrence<span>How often extreme events come back, and how long we wait for them.</span></li>
@@ -250,8 +272,72 @@ footer p { max-width: none; }
           <div class="you"><div class="place">Your time zone</div><div class="clock" id="local">Working it out<small>&nbsp;</small></div></div>
         </div>
       </div>
-      <ul class="days" id="days"></ul>
-      <p style="margin-top:1.5rem">Individual talk times will be posted here once the speaker list is confirmed, along with the Friday discussion topics.</p>
+      <section class="day" aria-labelledby="day-07">
+        <h3 id="day-07">Monday 7 December</h3>
+        <p class="local-time" data-start="2026-12-07T08:00:00Z" data-end="2026-12-07T10:00:00Z"></p>
+        <table class="sched">
+          <thead><tr><th scope="col">Brisbane (AEST)</th><th scope="col">Exeter (GMT)</th><th scope="col">Speaker / session</th><th scope="col">Affiliation</th></tr></thead>
+          <tbody>
+            <tr class="session"><td class="tm">6:00&ndash;6:10pm</td><td class="tm">8:00&ndash;8:10am</td><td class="who">Welcome and opening</td><td class="aff"></td></tr>
+            <tr><td class="tm">6:10&ndash;6:30pm</td><td class="tm">8:10&ndash;8:30am</td><td class="who">Grace Burtenshaw</td><td class="aff">UQ</td></tr>
+            <tr><td class="tm">6:30&ndash;6:50pm</td><td class="tm">8:30&ndash;8:50am</td><td class="who">Thomas Taimre</td><td class="aff">UQ</td></tr>
+            <tr><td class="tm">6:50&ndash;7:10pm</td><td class="tm">8:50&ndash;9:10am</td><td class="who">Ayu Shabriba</td><td class="aff">Exeter</td></tr>
+            <tr><td class="tm">7:10&ndash;7:30pm</td><td class="tm">9:10&ndash;9:30am</td><td class="who">Patrick Hassal</td><td class="aff">UQ</td></tr>
+            <tr class="session"><td class="tm">7:30&ndash;8:00pm</td><td class="tm">9:30&ndash;10:00am</td><td class="who">Open discussion</td><td class="aff"></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="day" aria-labelledby="day-08">
+        <h3 id="day-08">Tuesday 8 December</h3>
+        <p class="local-time" data-start="2026-12-08T08:00:00Z" data-end="2026-12-08T10:00:00Z"></p>
+        <table class="sched">
+          <thead><tr><th scope="col">Brisbane (AEST)</th><th scope="col">Exeter (GMT)</th><th scope="col">Speaker / session</th><th scope="col">Affiliation</th></tr></thead>
+          <tbody>
+            <tr><td class="tm">6:00&ndash;6:20pm</td><td class="tm">8:00&ndash;8:20am</td><td class="who">Jerzy Filar</td><td class="aff">UQ</td></tr>
+            <tr><td class="tm">6:20&ndash;6:40pm</td><td class="tm">8:20&ndash;8:40am</td><td class="who">Ignacio del Amo</td><td class="aff">Exeter</td></tr>
+            <tr><td class="tm">6:40&ndash;7:00pm</td><td class="tm">8:40&ndash;9:00am</td><td class="who">Luz Pascal</td><td class="aff">UQ</td></tr>
+            <tr><td class="tm">7:00&ndash;7:20pm</td><td class="tm">9:00&ndash;9:20am</td><td class="who">Tanja Schindler</td><td class="aff">Exeter</td></tr>
+            <tr><td class="tm">7:20&ndash;7:40pm</td><td class="tm">9:20&ndash;9:40am</td><td class="who">Max Auer</td><td class="aff">UQ</td></tr>
+            <tr class="session"><td class="tm">7:40&ndash;8:00pm</td><td class="tm">9:40&ndash;10:00am</td><td class="who">Open discussion</td><td class="aff"></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="day" aria-labelledby="day-09">
+        <h3 id="day-09">Wednesday 9 December</h3>
+        <p class="local-time" data-start="2026-12-09T08:00:00Z" data-end="2026-12-09T10:00:00Z"></p>
+        <table class="sched">
+          <thead><tr><th scope="col">Brisbane (AEST)</th><th scope="col">Exeter (GMT)</th><th scope="col">Speaker / session</th><th scope="col">Affiliation</th></tr></thead>
+          <tbody>
+            <tr><td class="tm">6:00&ndash;6:20pm</td><td class="tm">8:00&ndash;8:20am</td><td class="who">Ed Mackay</td><td class="aff">Exeter</td></tr>
+            <tr><td class="tm">6:20&ndash;6:40pm</td><td class="tm">8:20&ndash;8:40am</td><td class="who">Xiaocheng Yu</td><td class="aff">UQ</td></tr>
+            <tr><td class="tm">6:40&ndash;7:00pm</td><td class="tm">8:40&ndash;9:00am</td><td class="who">Theo Economou</td><td class="aff">Exeter</td></tr>
+            <tr><td class="tm">7:00&ndash;7:20pm</td><td class="tm">9:00&ndash;9:20am</td><td class="who">Bec Allen</td><td class="aff">UQ</td></tr>
+            <tr><td class="tm">7:20&ndash;7:40pm</td><td class="tm">9:20&ndash;9:40am</td><td class="who">Shuang Li</td><td class="aff">UQ</td></tr>
+            <tr class="session"><td class="tm">7:40&ndash;8:00pm</td><td class="tm">9:40&ndash;10:00am</td><td class="who">Open discussion</td><td class="aff"></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="day" aria-labelledby="day-10">
+        <h3 id="day-10">Thursday 10 December</h3>
+        <p class="local-time" data-start="2026-12-10T08:00:00Z" data-end="2026-12-10T09:00:00Z"></p>
+        <table class="sched">
+          <thead><tr><th scope="col">Brisbane (AEST)</th><th scope="col">Exeter (GMT)</th><th scope="col">Speaker / session</th><th scope="col">Affiliation</th></tr></thead>
+          <tbody>
+            <tr class="session"><td class="tm">6:00&ndash;7:00pm</td><td class="tm">8:00&ndash;9:00am</td><td class="who">Panel Discussion on Climate Extremes and Impacts Across Sectors</td><td class="aff">UQ and Exeter</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="day" aria-labelledby="day-11">
+        <h3 id="day-11">Friday 11 December <span class="tba">Online only</span></h3>
+        <p class="local-time" data-start="2026-12-11T08:00:00Z" data-end="2026-12-11T10:00:00Z"></p>
+        <table class="sched">
+          <thead><tr><th scope="col">Brisbane (AEST)</th><th scope="col">Exeter (GMT)</th><th scope="col">Speaker / session</th><th scope="col">Affiliation</th></tr></thead>
+          <tbody>
+            <tr class="session"><td class="tm">6:00&ndash;8:00pm</td><td class="tm">8:00&ndash;10:00am</td><td class="who">Open research discussion day</td><td class="aff"></td></tr>
+          </tbody>
+        </table>
+        <p class="day-note">Held in Zoom meeting rooms, each with a dedicated topic. Topics to be announced.</p>
+      </section>
     </div>
   </div>
 </section>
@@ -535,9 +621,7 @@ footer p { max-width: none; }
     tw.from = val(tw, now); tw.to = to; tw.t0 = now + delay; tw.dur = dur;
   }
 
-  // Days, with each session shown in the viewer's local time
-  var days = ['Monday 7 December', 'Tuesday 8 December', 'Wednesday 9 December', 'Thursday 10 December', 'Friday 11 December'];
-  var list = document.getElementById('days');
+  // Each day's session in the viewer's local time
   var tz;
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { tz = null; }
   function fmtTime(dt) {
@@ -546,22 +630,9 @@ footer p { max-width: none; }
   function fmtDay(dt) {
     try { return dt.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' }); } catch (e) { return ''; }
   }
-  days.forEach(function (label, k) {
-    var start = new Date(Date.UTC(2026, 11, 7 + k, 8, 0));
-    var end = new Date(Date.UTC(2026, 11, 7 + k, 10, 0));
-    var li = document.createElement('li');
-    var dd = document.createElement('div'); dd.className = 'd'; dd.textContent = label.split(' ')[0];
-    var tt = document.createElement('div');
-    if (k === 4) {
-      tt.innerHTML = label.split(' ').slice(1).join(' ') + ' <span class="tba">Online only</span>' +
-        '<div>Open research discussion in Zoom meeting rooms, each with a dedicated topic. Topics to be announced.</div>';
-    } else {
-      tt.innerHTML = label.split(' ').slice(1).join(' ') + ' <span class="tba">Speakers to be announced</span>';
-    }
-    var loc = document.createElement('div'); loc.className = 't';
-    loc.textContent = 'Your time ' + fmtDay(start) + ', ' + fmtTime(start) + ' to ' + fmtTime(end);
-    tt.appendChild(loc);
-    li.appendChild(dd); li.appendChild(tt); list.appendChild(li);
+  document.querySelectorAll('.local-time').forEach(function (p) {
+    var start = new Date(p.dataset.start), end = new Date(p.dataset.end);
+    p.textContent = 'Your time: ' + fmtDay(start) + ', ' + fmtTime(start) + ' to ' + fmtTime(end);
   });
   var s0 = new Date(Date.UTC(2026, 11, 7, 8, 0)), e0 = new Date(Date.UTC(2026, 11, 7, 10, 0));
   var localEl = document.getElementById('local');
