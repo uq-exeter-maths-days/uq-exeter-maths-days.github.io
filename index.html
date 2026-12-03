@@ -128,6 +128,20 @@ h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.35rem; }
 p { margin: 0 0 1rem; max-width: 66ch; }
 .lead { font-size: 1.2rem; line-height: 1.55; }
 
+.points { list-style: none; margin: 1.5rem 0 2.25rem; padding: 0; max-width: 66ch; }
+.points li { position: relative; padding-left: 1.9rem; }
+.points li + li { margin-top: 0.8rem; }
+/* bullets echo the hero network: an amber station inside a blue ring, joined by a link */
+.points li::before {
+  content: ""; position: absolute; left: 0; top: 0.4em; width: 14px; height: 14px; z-index: 1;
+  border: 1.6px solid var(--storm); border-radius: 50%;
+  background: radial-gradient(circle, var(--extreme) 0 3.2px, var(--page) 3.9px);
+}
+.points li:not(:last-child)::after {
+  content: ""; position: absolute; left: 6.5px; top: calc(0.4em + 14px); height: calc(100% + 0.8rem - 14px); width: 1px;
+  background: var(--muted); opacity: 0.4;
+}
+
 .themes { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0; }
 .themes li { padding: 1rem 0; border-top: 1px solid var(--line); max-width: 66ch; }
 .themes li:last-child { border-bottom: 1px solid var(--line); }
@@ -250,8 +264,14 @@ footer p { max-width: none; }
   <div class="wrap cols">
     <h2>About the workshop</h2>
     <div>
-      <p class="lead">A week of short talks linking researchers at the University of Queensland and the University of Exeter who work on the mathematics and statistics of extreme weather.</p>
-      <p>Each session is streamed live between the two campuses, so Brisbane meets in the evening and Exeter in the morning of the same day. Monday to Wednesday are fifteen minute overview talks pitched to a mixed audience across mathematics, statistics and climate science. Thursday is a panel discussion on climate extremes and impacts across sectors. Friday is an online day of open research discussion in Zoom breakout rooms, each dedicated to a topic. We welcome people at every career stage, from HDR students and postdocs through to senior researchers and those working in industry.</p>
+      <p class="lead">We welcome people at every career stage, from HDR students and postdocs through to senior researchers and those working in industry.</p>
+      <p>The workshop brings together researchers from the University of Queensland and the University of Exeter working on the mathematics and statistics of extreme weather.</p>
+      <ul class="points">
+        <li>The workshop opens with three days of overview talks for a mixed audience in mathematics, statistics and climate science.</li>
+        <li>A panel on Thursday considers climate extremes and their impacts across sectors.</li>
+        <li>Friday is set aside for open research discussion online.</li>
+        <li>The two campuses will meet over Zoom with the links available in the <a href="#programme">programme</a> below.</li>
+      </ul>
       <ul class="themes">
         <li>Extremes in dynamical systems<span>Extreme value theory for deterministic and random dynamics.</span></li>
         <li>Return times and recurrence<span>How often extreme events come back, and how long we wait for them.</span></li>
